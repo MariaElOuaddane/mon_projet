@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Clonage') {
             steps {
-                git credentialsId: 'github-token', url: 'https://github.com/MariaElOuaddane/mon_projet.git'
+                git branch:'main', url: 'https://github.com/MariaElOuaddane/mon_projet.git'
             }
         }
 
