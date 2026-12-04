@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Clonage') {
             steps {
-                checkout scm
+                git credentialsId: 'github-token', url: 'https://github.com/MariaElOuaddane/mon_projet.git'
             }
         }
 
@@ -40,7 +40,7 @@ pipeline {
             steps {
                 sh '''
                     docker build -t mon_app:latest .
-                    trivy image mon_app:latest
+                    trivy image --cache-dir "D:\trivy-cache" mon_app:latest
                 '''
             }
         }
